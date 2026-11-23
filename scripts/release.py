@@ -13,7 +13,6 @@ if __name__ == "__main__":
     create.oracle_db()
     create.device_db()
     db_to_yaml.write()
-    #slac_db.write.YAMLWriter(use_meme=False, suppress_warnings=True)
 
 print("--- %s seconds ---" % (time.time() - start_time))
 
