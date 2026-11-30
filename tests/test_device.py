@@ -22,18 +22,17 @@ class test_device(unittest.TestCase):
         """Active devices have is_active=True, inactive have is_active=False."""
         # OTRDG02 is an active screen in DIAG0
         self.assertTrue(slac_db.device.get_attribute("OTRDG02", "is_active"))
-        # BLRDG0T is an inactive TRIM in DIAG0
-        self.assertFalse(slac_db.device.get_attribute("BLRDG0T", "is_active"))
+        # Grab an inactive device, and verify its is_active attribute is False.
+        inactive_devices = set(slac_db.device.get_devices(inactive_only=True))
+        self.assertFalse(slac_db.device.get_attribute(next(iter(inactive_devices)), "is_active"))
 
     def test_get_devices_exclude_inactive(self):
         """By default inactive devices are excluded."""
-        all_devices = slac_db.device.get_devices(
-            area="L3", device_type="QUAD", include_inactive=True
-        )
-        active_devices = slac_db.device.get_devices(area="L3", device_type="TRIM")
-        self.assertIn("Q30615A", all_devices)
-        self.assertNotIn("Q30615A", active_devices)
-        self.assertTrue(len(active_devices) < len(all_devices))
+        all_devices      = set(slac_db.device.get_devices(include_inactive=True))
+        active_devices   = set(slac_db.device.get_devices(include_inactive=False))
+        inactive_devices = set(slac_db.device.get_devices(inactive_only=True))
+        self.assertTrue(active_devices.isdisjoint(inactive_devices))
+        self.assertEqual(all_devices, active_devices | inactive_devices)
 
     def test_upstream(self):
             a = slac_db.device.upstream_devices("PROF", "target_control", "CU_HXR", "OTR11")
