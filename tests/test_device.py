@@ -28,11 +28,11 @@ class test_device(unittest.TestCase):
     def test_get_devices_exclude_inactive(self):
         """By default inactive devices are excluded."""
         all_devices = slac_db.device.get_devices(
-            area="DIAG0", device_type="TRIM", include_inactive=True
+            area="L3", device_type="QUAD", include_inactive=True
         )
-        active_devices = slac_db.device.get_devices(area="DIAG0", device_type="TRIM")
-        self.assertIn("BLRDG0T", all_devices)
-        self.assertNotIn("BLRDG0T", active_devices)
+        active_devices = slac_db.device.get_devices(area="L3", device_type="TRIM")
+        self.assertIn("Q30615A", all_devices)
+        self.assertNotIn("Q30615A", active_devices)
         self.assertTrue(len(active_devices) < len(all_devices))
 
     def test_upstream(self):
@@ -52,3 +52,18 @@ class test_device(unittest.TestCase):
         # L0A___ is the known inactive element — excluded by default, present with flag
         self.assertNotIn("L0A___", active_lcav)
         self.assertIn("L0A___", all_lcav)
+
+
+def test_many_devices():
+    d = slac_db.device.get_devices()
+    d1 = slac_db.device.build_accessor(d)
+    d2 = slac_db.device.build_meta(d)
+    d3 = slac_db.device.build_device(d)
+    assert len(d) > 0
+    assert len(d) == len(d1)
+    assert len(d) == len(d2)
+    assert len(d) == len(d3)
+
+    for name, device in d3.items():
+        assert device == slac_db.device.build_one_device(name)
+
