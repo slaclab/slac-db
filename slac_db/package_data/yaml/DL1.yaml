@@ -1130,11 +1130,12 @@ wires:
       - IM02
       - IM03
       - BPM2
-      default_detector: PMTINJ03:DL1
+      default_detector: PMTINJ03
       detectors:
-      - PMTINJ03:DL1
-      - PMTINJ05:DL1
-      - PMT21350:LI21
+      - PMTINJ03
+      - PMTINJ05
+      - PMT21350
+      - TMITLOSS
       jitter_bpms:
       - BPM9
       - BPM10
@@ -1142,6 +1143,12 @@ wires:
       - BPM13
       - BPM14
       sum_l_meters: 12.175
+      tmitloss:
+        downstream:
+        - BPM21201
+        - BPMS11
+        upstream:
+        - BPM9
       type: WIRE
       wire_type: slow
   WS02:
@@ -1198,11 +1205,12 @@ wires:
       - IM02
       - IM03
       - BPM2
-      default_detector: PMTINJ03:DL1
+      default_detector: PMTINJ03
       detectors:
-      - PMTINJ03:DL1
-      - PMTINJ05:DL1
-      - PMT21350:LI21
+      - PMTINJ03
+      - PMTINJ05
+      - PMT21350
+      - TMITLOSS
       jitter_bpms:
       - BPM9
       - BPM10
@@ -1210,6 +1218,12 @@ wires:
       - BPM13
       - BPM14
       sum_l_meters: 14.089
+      tmitloss:
+        downstream:
+        - BPM21201
+        - BPMS11
+        upstream:
+        - BPM9
       type: WIRE
       wire_type: fast
   WS03:
@@ -1266,11 +1280,12 @@ wires:
       - IM02
       - IM03
       - BPM2
-      default_detector: PMTINJ03:DL1
+      default_detector: PMTINJ03
       detectors:
-      - PMTINJ03:DL1
-      - PMTINJ05:DL1
-      - PMT21350:LI21
+      - PMTINJ03
+      - PMTINJ05
+      - PMT21350
+      - TMITLOSS
       jitter_bpms:
       - BPM9
       - BPM10
@@ -1278,6 +1293,12 @@ wires:
       - BPM13
       - BPM14
       sum_l_meters: 16.003
+      tmitloss:
+        downstream:
+        - BPM21201
+        - BPMS11
+        upstream:
+        - BPM9
       type: WIRE
       wire_type: fast
   WS04:
@@ -1320,11 +1341,12 @@ wires:
       - IM02
       - IM03
       - BPM2
-      default_detector: PMTINJ05:DL1
+      default_detector: PMTINJ05
       detectors:
-      - PMTINJ03:DL1
-      - PMTINJ05:DL1
-      - PMT21350:LI21
+      - PMTINJ03
+      - PMTINJ05
+      - PMT21350
+      - TMITLOSS
       jitter_bpms:
       - BPM9
       - BPM10
@@ -1332,5 +1354,11 @@ wires:
       - BPM13
       - BPM14
       sum_l_meters: 18.519
+      tmitloss:
+        downstream:
+        - BPM21201
+        - BPMS11
+        upstream:
+        - BPM9
       type: WIRE
       wire_type: slow

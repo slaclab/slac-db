@@ -716,18 +716,30 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT2114:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT21350
+      - PMT2114
+      - PMT2115
+      - TMITLOSS
       jitter_bpms:
       - BPMM12
       - BPM21301
       sum_l_meters: 39.56
+      tmitloss:
+        downstream:
+        - BPM29701
+        - BPM29801
+        - BPM29901
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPMM12
       type: WIRE
       wire_type: fast
   WS12:
@@ -782,18 +794,30 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT2114:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT21350
+      - PMT2114
+      - PMT2115
+      - TMITLOSS
       jitter_bpms:
       - BPMM12
       - BPM21301
       sum_l_meters: 41.217
+      tmitloss:
+        downstream:
+        - BPM29701
+        - BPM29801
+        - BPM29901
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPMM12
       type: WIRE
       wire_type: fast
   WS13:
@@ -848,17 +872,29 @@ wires:
       - IMBC1I
       - IMBC1O
       - BPMM12
-      default_detector: PMT2114:LI21
+      default_detector: PMT2114
       detectors:
-      - PMT2111:DL1
-      - PMT21293:LI21
-      - PMT2113:LI21
-      - PMT21350:LI21
-      - PMT2114:LI21
-      - PMT2115:LI21
+      - PMT21350
+      - PMT2114
+      - PMT2115
+      - TMITLOSS
       jitter_bpms:
       - BPMM12
       - BPM21301
       sum_l_meters: 42.873
+      tmitloss:
+        downstream:
+        - BPM29701
+        - BPM29801
+        - BPM29901
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPMM12
       type: WIRE
       wire_type: fast
