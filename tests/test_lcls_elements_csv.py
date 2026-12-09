@@ -30,7 +30,7 @@ def _load(path):
 
 
 def _num(v):
-    # Normalize numeric strings so web download oracle numbers match.
+    # Normalize numeric strings so web download and oracle numbers match.
     # Leading and trailing zeros are ignored when comparing numeric values.
     # i.e. 0.0 and 0 are considered equal.
     try:
@@ -86,37 +86,17 @@ def test_csv_matches_reference():
     assert not col_diffs, f"columns differing (key, web, oracle):\n{report}"
 
 
-def summarize_elements_csv(path):
-    # Summary used to check an export is not active-only before building DBs.
-    header, data = _load(path)
-    return {
-        "columns": len(header),
-        "rows": len(data),
-        "active": sum(1 for r in data if r.get("Active") == "A"),
-        "inactive": sum(1 for r in data if r.get("Active") == "I"),
-        "areas": len({r["Area"] for r in data}),
-    }
-
-
-def find_element(path, element):
-    _, data = _load(path)
-    return [r for r in data if r.get("Element") == element]
-
 
 @unittest.skipUnless(reference_csv.exists(), f"{reference_csv.name} not found.")
 def test_csv_has_inactive_elements():
-    summary = summarize_elements_csv(reference_csv)
-    assert summary["inactive"] > 0, (
+    with reference_csv.open(newline="") as csv_file:
+        has_inactive = any(
+            row.get("Active") == "I" for row in csv.DictReader(csv_file)
+        )
+    assert has_inactive, (
         f"{reference_csv.name} has no inactive (Active='I') devices; "
         "the export likely has an active-only filter applied."
     )
 
 
-if __name__ == "__main__":
-    # Quick report for a new export: `python tests/test_lcls_elements_csv.py <csv> [...]`
-    paths = sys.argv[1:] or [str(reference_csv)]
-    print(f"{'file':40} {'rows':>7} {'active':>7} {'inactive':>8} {'areas':>6}")
-    for p in paths:
-        s = summarize_elements_csv(p)
-        name = p.rsplit("/", 1)[-1]
-        print(f"{name:40} {s['rows']:>7} {s['active']:>7} {s['inactive']:>8} {s['areas']:>6}")
+
