@@ -406,7 +406,8 @@ def get_device_from_cs_name(cs_name):
         row = s.select_one_or_none(
             sqlalchemy.select(s.t.devices).where(
                 s.t.devices.c["cs_name"] == cs_name
-            )
+            ),
+            None,
         )
         return row["device_name"] if row else None
 
