@@ -4200,13 +4200,13 @@ wires:
       - CU_SXR
       charge_toroids:
       - BPM27201
-      default_detector: PMT29150:LI29
-      detectors: &id002
-      - PMT29150:LI29
-      - PMT756:LTUH
-      - PMT820:LTUH
-      - TMITLOSS:L3
-      jitter_bpms: &id003
+      default_detector: PMT29150
+      detectors:
+      - PMT29150
+      - PMT756
+      - PMT820
+      - TMITLOSS
+      jitter_bpms:
       - BPM27201
       - BPM27301
       - BPM27401
@@ -4224,7 +4224,7 @@ wires:
       - BPM28801
       - BPM28901
       sum_l_meters: 700.132
-      tmitloss: &id004
+      tmitloss:
         downstream:
         - BPM30201
         - BPM30301
@@ -4296,11 +4296,50 @@ wires:
       - CU_SXR
       charge_toroids:
       - BPM27201
-      default_detector: PMT29150:LI29
-      detectors: *id002
-      jitter_bpms: *id003
+      default_detector: PMT29150
+      detectors:
+      - PMT29150
+      - PMT756
+      - PMT820
+      - TMITLOSS
+      jitter_bpms:
+      - BPM27201
+      - BPM27301
+      - BPM27401
+      - BPM27501
+      - BPM27601
+      - BPM27701
+      - BPM27801
+      - BPM27901
+      - BPM28201
+      - BPM28301
+      - BPM28401
+      - BPM28501
+      - BPM28601
+      - BPM28701
+      - BPM28801
+      - BPM28901
       sum_l_meters: 740.508
-      tmitloss: *id004
+      tmitloss:
+        downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
+        - BPM27301
+        - BPM27401
+        - BPM27501
+        - BPM27601
       type: WIRE
       wire_type: fast
   WS28444:
@@ -4353,11 +4392,50 @@ wires:
       - CU_SXR
       charge_toroids:
       - BPM27201
-      default_detector: PMT29150:LI29
-      detectors: *id002
-      jitter_bpms: *id003
+      default_detector: PMT29150
+      detectors:
+      - PMT29150
+      - PMT756
+      - PMT820
+      - TMITLOSS
+      jitter_bpms:
+      - BPM27201
+      - BPM27301
+      - BPM27401
+      - BPM27501
+      - BPM27601
+      - BPM27701
+      - BPM27801
+      - BPM27901
+      - BPM28201
+      - BPM28301
+      - BPM28401
+      - BPM28501
+      - BPM28601
+      - BPM28701
+      - BPM28801
+      - BPM28901
       sum_l_meters: 777.541
-      tmitloss: *id004
+      tmitloss:
+        downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
+        - BPM27301
+        - BPM27401
+        - BPM27501
+        - BPM27601
       type: WIRE
       wire_type: fast
   WS28744:
@@ -4410,10 +4488,49 @@ wires:
       - CU_SXR
       charge_toroids:
       - BPM27201
-      default_detector: PMT29150:LI29
-      detectors: *id002
-      jitter_bpms: *id003
+      default_detector: PMT29150
+      detectors:
+      - PMT29150
+      - PMT756
+      - PMT820
+      - TMITLOSS
+      jitter_bpms:
+      - BPM27201
+      - BPM27301
+      - BPM27401
+      - BPM27501
+      - BPM27601
+      - BPM27701
+      - BPM27801
+      - BPM27901
+      - BPM28201
+      - BPM28301
+      - BPM28401
+      - BPM28501
+      - BPM28601
+      - BPM28701
+      - BPM28801
+      - BPM28901
       sum_l_meters: 814.077
-      tmitloss: *id004
+      tmitloss:
+        downstream:
+        - BPM30201
+        - BPM30301
+        - BPM30401
+        - BPM30501
+        - BPM30601
+        - BPM30701
+        - BPM30801
+        upstream:
+        - BPM26501
+        - BPM26601
+        - BPM26701
+        - BPM26801
+        - BPM26901
+        - BPM27201
+        - BPM27301
+        - BPM27401
+        - BPM27501
+        - BPM27601
       type: WIRE
       wire_type: fast
