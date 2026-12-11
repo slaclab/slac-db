@@ -171,7 +171,7 @@ _ORACLE_QUERY = (
             _v_report.c.element_id == _v_beampath.c.element_id,
         )
     )
-    .where(_v_report.c.element_type == "MAD")
+    .where(_v_report.c.element_type.in_(("MAD","NONMAD")))    
 )
 
 @contextmanager
