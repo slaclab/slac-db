@@ -1,7 +1,7 @@
 import csv
 from contextlib import contextmanager
 
-from sqlalchemy import column, create_engine, select, table, text
+from sqlalchemy import case, column, create_engine, select, table, text
 
 import slac_db.config
 import slac_db.element_tables
@@ -143,6 +143,7 @@ _report_cols = [col for col in _ORACLE_TO_REFERENCE if col not in _PATH_SOURCED]
 _v_report = table(
     "V_LCLS_ELEMENTS_REPORT",
     column("element_id"),
+    column("beampath_nonmad"),
     *(column(col) for col in _report_cols),
 )
 _v_beampath = table(
@@ -155,7 +156,12 @@ _v_beampath = table(
 
 
 def _ref_column(col, header):
-    if col in _PATH_SOURCED:
+    if col == "beampath":
+        expr = case(
+            (_v_report.c.element_type == "NONMAD", _v_report.c.beampath_nonmad),
+            else_=_v_beampath.c.beampath,
+        )
+    elif col in _PATH_SOURCED:
         expr = _v_beampath.c[_PATH_SOURCED[col]]
     else:
         expr = _v_report.c[col]
@@ -170,8 +176,7 @@ _ORACLE_QUERY = (
             _v_beampath,
             _v_report.c.element_id == _v_beampath.c.element_id,
         )
-    )
-    .where(_v_report.c.element_type.in_(("MAD","NONMAD")))    
+    )   
 )
 
 @contextmanager

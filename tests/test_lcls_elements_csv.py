@@ -40,6 +40,8 @@ def _num(v):
 
 
 def _normalize_value(column, value):
+    if column == "Area":
+        return value.removeprefix("\t")
     if column == "Sections":
         return value.removeprefix("\t")
     if column == "Op Status Date":
@@ -52,6 +54,7 @@ def _normalize_value(column, value):
         return value.replace("\r\n", "\n")
     return _num(value)
 
+
 @unittest.skipUnless(
     reference_csv.exists() and test_csv.exists(),
     "Needs both lcls_elements.csv and test_lcls_elements.csv in package_data.",
@@ -62,7 +65,8 @@ def test_csv_matches_reference():
     _, reference_rows = _load(reference_csv)
 
     curated = list(_ORACLE_TO_REFERENCE.values())
-    key = lambda r: (r["Area"], r["Element"])
+    key = lambda r: (
+    _normalize_value("Area", r["Area"]), r["Element"],)
     built_by_key = {key(r): r for r in built_rows}
     reference_by_key = {key(r): r for r in reference_rows}
 
